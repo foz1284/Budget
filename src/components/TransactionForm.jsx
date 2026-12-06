@@ -177,7 +177,7 @@ export default function TransactionForm({ categories, members, accounts = [], in
         <p className="hint">Add a sinking fund if this expense should build one, such as a car replacement fund.</p>
       )}
       {values.type === 'saving' && (
-        <p className="hint">This is set aside, not spent. It increases the fund and counts toward net wealth.</p>
+        <p className="hint">This is set aside, not spent. It increases the fund and counts toward net balance.</p>
       )}
       <label className="field">
         <span>Priority</span>

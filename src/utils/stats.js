@@ -34,7 +34,7 @@ export function accountBalance(account, transactions) {
   return roundMoney((Number(account.openingBalance) || 0) + saved + deposited - spent);
 }
 
-export function netWealth(accounts, transactions) {
+export function netBalance(accounts, transactions) {
   return roundMoney(accounts.reduce((total, account) => total + accountBalance(account, transactions), 0));
 }
 

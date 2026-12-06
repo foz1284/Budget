@@ -18,7 +18,7 @@ import { useBudget } from '../store/BudgetContext.jsx';
 import { currentMonth, formatDate, formatMoney, formatSigned, monthLabel } from '../utils/format.js';
 import { sortBy } from '../utils/listing.js';
 import { PRIORITIES, priorityLabel } from '../utils/priority.js';
-import { accountBalance, monthTotals, monthTransactions, nameById, netWealth, sumAmounts, totalsByKey } from '../utils/stats.js';
+import { accountBalance, monthTotals, monthTransactions, nameById, netBalance, sumAmounts, totalsByKey } from '../utils/stats.js';
 import { usePageTitle } from '../utils/usePageTitle.js';
 
 export default function Dashboard() {
@@ -39,7 +39,7 @@ export default function Dashboard() {
     return item.memberId === memberId;
   }), [transactions, month, memberId]);
   const summary = useMemo(() => monthTotals(scoped, null), [scoped]);
-  const wealth = useMemo(() => netWealth(accounts, transactions), [accounts, transactions]);
+  const balance = useMemo(() => netBalance(accounts, transactions), [accounts, transactions]);
   const expenses = useMemo(
     () => scoped.filter((item) => item.type === 'expense'),
     [scoped],
@@ -187,18 +187,18 @@ export default function Dashboard() {
       {(summary.saved > 0 || summary.fromFunds > 0 || summary.toFunds > 0) && (
         <p className="hint stats-note">
           Savings are not expenses. Left is income, minus bills paid from this month, minus money set aside.
-          {summary.toFunds > 0 && ` ${formatMoney(summary.toFunds, currency)} of expenses was paid into a sinking fund, so it is still in net wealth.`}
+          {summary.toFunds > 0 && ` ${formatMoney(summary.toFunds, currency)} of expenses was paid into a sinking fund, so it is still in net balance.`}
           {summary.fromFunds > 0 && ` ${formatMoney(summary.fromFunds, currency)} was paid from a fund, so it is in Expenses but not taken out of Left again.`}
         </p>
       )}
 
-      <article className="card wealth-panel">
+      <article className="card balance-panel">
         <div className="card-heading">
-          <h2>Net wealth</h2>
+          <h2>Net balance</h2>
           <Link to="/funds">Sinking funds</Link>
         </div>
-        <p className={`stat-value ${wealth < 0 ? 'negative' : 'positive'}`}>
-          {formatMoney(wealth, currency)}
+        <p className={`stat-value ${balance < 0 ? 'negative' : 'positive'}`}>
+          {formatMoney(balance, currency)}
         </p>
         <p className="hint">The total still in sinking funds. Saves and expenses paid into a fund add to it. Spending from a fund reduces it.</p>
         {accounts.length === 0 ? (

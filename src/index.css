@@ -369,8 +369,8 @@ a { color: var(--accent-ink); }
 
 .stats-note { margin: -0.25rem 0 1rem; }
 
-.wealth-panel { margin-bottom: 1rem; }
-.wealth-total { margin-bottom: 1rem; }
+.balance-panel { margin-bottom: 1rem; }
+.balance-total { margin-bottom: 1rem; }
 
 .fund-list {
   list-style: none;

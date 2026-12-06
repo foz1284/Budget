@@ -3,7 +3,7 @@ import { reducer } from '../src/store/reducer.js';
 import { defaultState, normalizeState } from '../src/store/storage.js';
 import { importCsv, parseStateJson, stateToJson, transactionsToCsv } from '../src/utils/importExport.js';
 import { generateRecurring } from '../src/utils/recurring.js';
-import { accountBalance, monthTotals, netWealth } from '../src/utils/stats.js';
+import { accountBalance, monthTotals, netBalance } from '../src/utils/stats.js';
 
 let state = defaultState();
 const rent = state.categories.find((category) => category.name === 'Rent');
@@ -89,7 +89,7 @@ assert.equal(state.transactions.filter((item) => item.type === 'saving').length,
 assert.equal(monthTotals(state.transactions, '2026-12').expense, 0);
 assert.equal(monthTotals(state.transactions, '2026-12').saved, 50);
 assert.equal(accountBalance(holiday, state.transactions), 150);
-assert.equal(netWealth(state.accounts, state.transactions), 150);
+assert.equal(netBalance(state.accounts, state.transactions), 150);
 
 const transport = state.categories.find((category) => category.name === 'Transport');
 state = reducer(state, {

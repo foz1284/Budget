@@ -6,7 +6,7 @@ import { useBudget } from '../store/BudgetContext.jsx';
 import { nextColor } from '../store/storage.js';
 import { formatMoney } from '../utils/format.js';
 import { parseSort, sortBy, textIncludes } from '../utils/listing.js';
-import { accountBalance, netWealth } from '../utils/stats.js';
+import { accountBalance, netBalance } from '../utils/stats.js';
 import { usePageTitle } from '../utils/usePageTitle.js';
 
 const EMPTY = { name: '', color: '', target: '', openingBalance: '' };
@@ -19,7 +19,7 @@ export default function Funds() {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('name-asc');
   const currency = settings.currency;
-  const wealth = netWealth(accounts, transactions);
+  const balance = netBalance(accounts, transactions);
 
   function save(event) {
     event.preventDefault();
@@ -71,7 +71,7 @@ export default function Funds() {
         <div>
           <h1>Sinking funds</h1>
           <p className="lede">
-            Pots you pay into over time. Savings and expenses paid to a fund add to them. Net wealth is what is still in them.
+            Pots you pay into over time. Savings and expenses paid to a fund add to them. Net balance is what is still in them.
           </p>
         </div>
         <button
@@ -86,9 +86,9 @@ export default function Funds() {
         </button>
       </header>
 
-      <article className="card stat wealth-total">
-        <p className="stat-label">Net wealth</p>
-        <p className={`stat-value ${wealth < 0 ? 'negative' : 'positive'}`}>{formatMoney(wealth, currency)}</p>
+      <article className="card stat balance-total">
+        <p className="stat-label">Net balance</p>
+        <p className={`stat-value ${balance < 0 ? 'negative' : 'positive'}`}>{formatMoney(balance, currency)}</p>
       </article>
 
       {accounts.length > 0 && (
